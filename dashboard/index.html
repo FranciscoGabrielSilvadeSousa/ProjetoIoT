@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>IoT Monitor</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <script src="/static/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1>IoT Monitor</h1>
+            <p>Monitoramento de sensores simulados</p>
+        </div>
+
+        <span id="status">Conectando...</span>
+    </header>
+
+    <main>
+
+        <section class="cards">
+
+            <article class="card">
+                <h2>Temperatura</h2>
+                <strong id="temperature">--</strong>
+                <small>Sensor T010</small>
+            </article>
+
+            <article class="card">
+                <h2>Umidade</h2>
+                <strong id="humidity">--</strong>
+                <small>Sensor U010</small>
+            </article>
+
+            <article class="card">
+                <h2>Luminosidade</h2>
+                <strong id="luminosity">--</strong>
+                <small>Sensor L010</small>
+            </article>
+
+            <article class="card">
+                <h2>Movimento</h2>
+                <strong id="motion">--</strong>
+                <small>Sensor M010</small>
+            </article>
+
+        </section>
+
+        <section class="graficos">
+
+            <article class="painel">
+                <h2>Temperatura (°C)</h2>
+                <canvas id="grafico-temperature"></canvas>
+            </article>
+
+            <article class="painel">
+                <h2>Umidade (%)</h2>
+                <canvas id="grafico-humidity"></canvas>
+            </article>
+
+            <article class="painel">
+                <h2>Luminosidade (lux)</h2>
+                <canvas id="grafico-luminosity"></canvas>
+            </article>
+
+            <article class="painel">
+                <h2>Movimento</h2>
+                <canvas id="grafico-motion"></canvas>
+            </article>
+
+        </section>
+
+        <section class="painel">
+
+            <div class="cabecalho-tabela">
+
+                <h2>Histórico de leituras</h2>
+
+                <select id="filtro">
+                    <option value="all">Todos os sensores</option>
+                    <option value="temperature">Temperatura</option>
+                    <option value="humidity">Umidade</option>
+                    <option value="luminosity">Luminosidade</option>
+                    <option value="motion">Movimento</option>
+                </select>
+
+            </div>
+
+            <div class="tabela-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Sensor</th>
+                            <th>Tipo</th>
+                            <th>Valor</th>
+                            <th>Data e hora</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabela-leituras"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <p id="ultima-atualizacao"></p>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
